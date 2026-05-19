@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Coding Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <section id="auth-view" class="view active">
+            <div class="glass-panel">
+                <h1>Welcome Back</h1>
+                <p class="subtitle">Log in to track your coding journey.</p>
+                
+                <div class="tabs">
+                    <button id="tab-login" class="tab active" onclick="app.switchAuthTab('login')">Login</button>
+                    <button id="tab-register" class="tab" onclick="app.switchAuthTab('register')">Register</button>
+                </div>
+
+                <form id="auth-form" onsubmit="app.handleAuth(event)">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required placeholder="Enter your username">
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="primary-btn" id="auth-submit-btn">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Setup View -->
+        <section id="setup-view" class="view hidden">
+            <div class="glass-panel">
+                <h1>New Challenge</h1>
+                <p class="subtitle">Set up your next great coding adventure.</p>
+                <form id="setup-form" onsubmit="app.handleSetup(event)">
+                    <div class="input-group">
+                        <label for="days">Number of Days</label>
+                        <input type="number" id="days" required min="1" max="365" placeholder="e.g., 100">
+                    </div>
+                    <div class="input-group">
+                        <label for="hours">Hours per Day</label>
+                        <input type="number" id="hours" required min="1" max="24" step="0.5" placeholder="e.g., 2">
+                    </div>
+                    <div class="input-group">
+                        <label for="description">Challenge Description</label>
+                        <textarea id="description" required placeholder="e.g., Learn Full-Stack React and build 10 projects."></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn">Start Challenge</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboard-view" class="view hidden">
+            <nav class="navbar">
+                <div class="nav-brand">Codetrack</div>
+                <button class="ghost-btn" onclick="app.logout()">Logout</button>
+            </nav>
+
+            <div class="dashboard-content">
+                <div class="main-panel glass-panel">
+                    <div class="challenge-header">
+                        <h2 id="dash-day-progress">Day 1 of 100</h2>
+                        <p id="dash-description" class="subtitle">Learn Full-Stack React and build 10 projects.</p>
+                    </div>
+
+                    <div class="timer-container">
+                        <div class="timer-ring">
+                            <svg class="progress-ring" width="240" height="240">
+                                <circle class="progress-ring__circle" stroke="rgba(255, 255, 255, 0.1)" stroke-width="8" fill="transparent" r="110" cx="120" cy="120"/>
+                                <circle class="progress-ring__circle active-ring" stroke="url(#gradient)" stroke-width="8" fill="transparent" r="110" cx="120" cy="120" stroke-dasharray="691.15" stroke-dashoffset="691.15"/>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#00f2fe" />
+                                        <stop offset="100%" stop-color="#4facfe" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="timer-display" id="timer-display">00:00:00</div>
+                        </div>
+                        <div class="timer-controls">
+                            <button id="btn-start" class="primary-btn" onclick="app.startTimer()">Start</button>
+                            <button id="btn-pause" class="secondary-btn" onclick="app.pauseTimer()" disabled>Pause</button>
+                        </div>
+                        <p id="daily-goal-text" class="goal-text">Daily Goal: 2 Hours</p>
+                    </div>
+                </div>
+
+                <div class="side-panel glass-panel">
+                    <h3>Your Stats</h3>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-completed-challenges">0</span>
+                        <span class="stat-label">Completed Challenges</span>
+                    </div>
+                    
+                    <div class="completed-list-container">
+                        <h4>Past Challenges</h4>
+                        <ul id="completed-challenges-list" class="completed-list">
+                            <!-- Items populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
